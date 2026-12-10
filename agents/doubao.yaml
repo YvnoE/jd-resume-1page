@@ -1,0 +1,7 @@
+interface:
+  display_name: "JD一页纸简历"
+  short_description: "JD对照能力画板 + 缺口清单 + 可编辑一页纸Word"
+  default_prompt: "使用 $jd-resume-1page 按目标岗位JD帮我改简历：先出能力比对画板和匹配度，再产出一页纸Word"
+
+policy:
+  allow_implicit_invocation: true
