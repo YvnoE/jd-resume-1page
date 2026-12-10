@@ -20,20 +20,20 @@
 ## 目录
 
 ```
-SKILL.md                 主流程（收输入 → 拆 JD → 拆简历 → 画板 → 改简历 → 压一页）
-agents/                  豆包 / OpenAI 两侧的界面声明
-aegnts/*.yaml
-aessets/board.css         画板样式
-references/jd-taxonomy.md  标签分类、必须/加分判定、命名规则
-references/jd-signals.md   JD 体检的六个信号
-references/resume-writing.md 量化维度与 STAR 落地
-references/output-spec.md   版式规范、字数对照表、满行口径
-references/scoring.md       打分口径与四档结论
-references/example-input.md 人造样例（不涉真实个人信息）
-scripts/build_board.py    board.json → 画板 html / 分数图
-scripts/build_docx.py     resume.json → docx，真渲染选字号与版式、逐行测满行
-scripts/check_fill.py     单独复核 PDF 满行（逐行填充率）
-scripts/extract_photo.py  从简历 PDF 裁右上角证件照
+SKILL.md                       主流程（收输入 → 拆 JD → 拆简历 → 画板 → 改简历 → 压一页）
+agents/doubao.yaml             豆包侧界面声明
+agents/openai.yaml             OpenAI 侧界面声明
+assets/board.css               画板样式
+references/jd-taxonomy.md      标签分类、必须/加分判定、同义归一
+references/jd-signals.md       JD 体检的六个信号
+references/resume-writing.md   量化维度与 STAR 落地
+references/output-spec.md      版式规范、字数对照表、满行口径
+references/scoring.md          打分口径与四档结论
+references/example-input.md    人造样例（不涉真实个人信息）
+scripts/build_board.py         board.json → 画板 html / 分数图
+scripts/build_docx.py          resume.json → docx，真渲染选字号与版式、逐行测满行
+scripts/check_fill.py          单独复核 PDF 满行（逐行填充率）
+scripts/extract_photo.py       从简历 PDF 裁右上角证件照
 ```
 
 ## 安装
@@ -47,10 +47,11 @@ scripts/extract_photo.py  从简历 PDF 裁右上角证件照
 ## 依赖
 
 ```bash
-# Python 包
 pip install pdfplumber
+```
 
-# 系统工具（Debian/Ubuntu）
+```bash
+# Debian/Ubuntu
 sudo apt install poppler-utils libreoffice
 ```
 
@@ -67,9 +68,9 @@ sudo apt install poppler-utils libreoffice
 手工跑脚本：
 
 ```bash
-python3 scripts/build_board.py --in board.json --out 画板.html
-python3 scripts/build_docx.py  --in resume.json --out "姓名-岗位.docx"
-python3 scripts/check_fill.py  --pdf "姓名-岗位.pdf" --json resume.json
+python3 scripts/build_board.py   --in board.json --out 画板.html
+python3 scripts/build_docx.py    --in resume.json --out "姓名-岗位.docx"
+python3 scripts/check_fill.py    --pdf "姓名-岗位.pdf" --json resume.json
 python3 scripts/extract_photo.py --pdf 原件.pdf --out photo.png
 ```
 
